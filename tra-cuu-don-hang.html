@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tra cứu đơn hàng | TRUNG BEAR</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        input, textarea, select {
+            outline: none;
+        }
+    </style>
+</head>
+
+<body class="bg-[#fff8fa] min-h-screen">
+
+<!-- HEADER DÙNG CHUNG -->
+<div id="shared-header"></div>
+
+<!-- MAIN -->
+<main class="max-w-[1200px] mx-auto px-5 py-12">
+
+    <!-- TIÊU ĐỀ -->
+    <div class="text-center mb-10">
+
+        <p class="text-[#f58fa5] font-semibold uppercase tracking-wider">
+            TRUNG BEAR
+        </p>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2">
+            Tra cứu đơn hàng
+        </h1>
+
+        <p class="text-gray-500 mt-3">
+            Kiểm tra tình trạng đơn hàng của bạn
+        </p>
+
+    </div>
+
+    <!-- FORM TRA CỨU -->
+    <section class="bg-white rounded-2xl shadow-sm border border-pink-100
+                    max-w-[750px] mx-auto p-6 md:p-8">
+
+        <div class="flex items-center gap-3 mb-5">
+
+            <div class="w-12 h-12 rounded-full bg-pink-100
+                        flex items-center justify-center">
+
+                <i class="fa-solid fa-magnifying-glass text-[#f58fa5]"></i>
+
+            </div>
+
+            <div>
+
+                <h2 class="text-xl font-bold text-gray-800">
+                    Tìm đơn hàng của bạn
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Nhập số điện thoại đã sử dụng khi đặt hàng
+                </p>
+
+            </div>
+
+        </div>
+
+        <form id="lookupForm">
+
+            <label for="phoneInput"
+                   class="block font-semibold text-gray-700 mb-2">
+                Số điện thoại
+            </label>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+
+                <input
+                    id="phoneInput"
+                    type="tel"
+                    placeholder="Nhập số điện thoại..."
+                    class="flex-1 border border-gray-300 rounded-xl
+                           px-4 py-3 text-gray-700
+                           focus:border-[#f58fa5]"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="px-7 py-3 rounded-xl
+                           bg-[#f58fa5] text-white font-semibold
+                           hover:bg-[#ed7892]
+                           transition">
+
+                    <i class="fa-solid fa-magnifying-glass mr-2"></i>
+                    Tra cứu
+
+                </button>
+
+            </div>
+
+            <p class="text-sm text-gray-400 mt-3">
+                Sử dụng số điện thoại đã nhập trong quá trình đặt hàng.
+            </p>
+
+        </form>
+
+    </section>
+
+    <!-- THÔNG BÁO -->
+    <div id="messageBox"
+         class="hidden max-w-[750px] mx-auto mt-6">
+    </div>
+
+    <!-- KẾT QUẢ -->
+    <section id="resultSection"
+             class="hidden mt-10">
+
+        <div class="flex flex-wrap items-center
+                    justify-between gap-3 mb-6">
+
+            <div>
+
+                <h2 class="text-2xl font-bold text-gray-800">
+                    Kết quả tra cứu
+                </h2>
+
+                <p id="resultDescription"
+                   class="text-gray-500 mt-2">
+                </p>
+
+            </div>
+
+        </div>
+
+        <div id="orderList"
+             class="space-y-6">
+        </div>
+
+    </section>
+
+    <!-- HƯỚNG DẪN -->
+    <section class="mt-12 bg-white rounded-2xl
+                    border border-pink-100 p-6">
+
+        <h3 class="text-lg font-bold text-gray-800 mb-4">
+            Hướng dẫn tra cứu
+        </h3>
+
+        <div class="space-y-3 text-gray-600">
+
+            <p>
+                <span class="text-[#f58fa5] font-bold">1.</span>
+                Nhập số điện thoại bạn đã sử dụng để đặt hàng.
+            </p>
+
+            <p>
+                <span class="text-[#f58fa5] font-bold">2.</span>
+                Nhấn nút Tra cứu để tìm đơn hàng.
+            </p>
+
+            <p>
+                <span class="text-[#f58fa5] font-bold">3.</span>
+                Xem thông tin đơn hàng và tình trạng xử lý.
+            </p>
+
+            <p>
+                <span class="text-[#f58fa5] font-bold">4.</span>
+                Nếu đơn hàng chưa được giao, bạn có thể hủy đơn
+                khi đơn hàng đủ điều kiện.
+            </p>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- MODAL HỦY ĐƠN -->
+<div id="cancelModal"
+     class="hidden fixed inset-0 z-[9999]
+            bg-black/50 flex items-center justify-center
+            p-4">
+
+    <div class="bg-white rounded-2xl shadow-xl
+                w-full max-w-[500px] overflow-hidden">
+
+        <div class="bg-[#fff3f6] p-5">
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-12 h-12 rounded-full
+                            bg-red-100 flex items-center justify-center">
+
+                    <i class="fa-solid fa-circle-exclamation
+                              text-red-500 text-xl"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 class="text-xl font-bold text-gray-800">
+                        Hủy đơn hàng
+                    </h3>
+
+                    <p class="text-sm text-gray-500">
+                        Xác nhận hủy đơn hàng của bạn
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="p-6">
+
+            <p class="text-gray-700 mb-4">
+                Bạn có chắc chắn muốn hủy đơn hàng
+                <span id="cancelOrderId"
+                      class="font-bold text-[#f58fa5]">
+                </span>?
+            </p>
+
+            <label for="cancelReason"
+                   class="block font-semibold text-gray-700 mb-2">
+
+                Lý do hủy đơn hàng
+
+            </label>
+
+            <select id="cancelReason"
+                    class="w-full border border-gray-300
+                           rounded-xl px-4 py-3
+                           focus:border-[#f58fa5] mb-4">
+
+                <option value="">-- Chọn lý do hủy --</option>
+
+                <option value="Tôi đặt nhầm đơn hàng">
+                    Tôi đặt nhầm đơn hàng
+                </option>
+
+                <option value="Tôi muốn đổi sản phẩm">
+                    Tôi muốn đổi sản phẩm
+                </option>
+
+                <option value="Tôi muốn đổi địa chỉ giao hàng">
+                    Tôi muốn đổi địa chỉ giao hàng
+                </option>
+
+                <option value="Tôi không còn nhu cầu mua">
+                    Tôi không còn nhu cầu mua
+                </option>
+
+                <option value="Khác">
+                    Lý do khác
+                </option>
+
+            </select>
+
+            <div id="otherReasonBox" class="hidden mb-4">
+
+                <label for="otherReason"
+                       class="block font-semibold text-gray-700 mb-2">
+                    Nhập lý do cụ thể
+                </label>
+
+                <textarea
+                    id="otherReason"
+                    rows="3"
+                    placeholder="Nhập lý do hủy..."
+                    class="w-full border border-gray-300
+                           rounded-xl px-4 py-3
+                           focus:border-[#f58fa5]">
+                </textarea>
+
+            </div>
+
+            <div class="flex flex-col sm:flex-row
+                        justify-end gap-3 mt-6">
+
+                <button
+                    type="button"
+                    onclick="closeCancelModal()"
+                    class="px-5 py-3 rounded-xl
+                           bg-gray-100 text-gray-700
+                           font-semibold hover:bg-gray-200">
+
+                    Không hủy
+
+                </button>
+
+                <button
+                    type="button"
+                    onclick="confirmCancelOrder()"
+                    class="px-5 py-3 rounded-xl
+                           bg-red-500 text-white
+                           font-semibold hover:bg-red-600">
+
+                    <i class="fa-solid fa-ban mr-2"></i>
+                    Xác nhận hủy
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER DÙNG CHUNG -->
+<div id="shared-footer"></div>
+<script src="./js/tra-cuu-don-hang.js"></script>
+
+</body>
+</html>

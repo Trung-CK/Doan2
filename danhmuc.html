@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Danh mục sản phẩm | TRUNG BEAR</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-white">
+
+    <!-- HEADER DÙNG CHUNG -->
+    <div id="shared-header"></div>
+
+    <!-- NỘI DUNG DANH MỤC -->
+    <main class="max-w-[1450px] mx-auto px-4 md:px-6 py-10">
+
+        <!-- BREADCRUMB -->
+        <div class="text-sm text-gray-500 mb-6">
+            <a href="./index.html" class="hover:text-pink-500">
+                Trang chủ
+            </a>
+
+            <span class="mx-2">/</span>
+
+            <span id="breadcrumbCategory" class="text-pink-500">
+                Danh mục sản phẩm
+            </span>
+        </div>
+
+        <!-- TIÊU ĐỀ -->
+        <div class="mb-8">
+
+            <h1 id="categoryTitle"
+                class="text-3xl md:text-4xl font-bold text-gray-800">
+                Danh mục sản phẩm
+            </h1>
+
+            <p class="text-gray-500 mt-3">
+                Những sản phẩm đáng yêu dành cho bạn tại TRUNG BEAR 🧸
+            </p>
+
+        </div>
+
+        <!-- THANH LỌC -->
+        <div class="flex flex-col md:flex-row
+                    justify-between items-center gap-4 mb-8">
+
+            <p id="productCount" class="text-gray-500">
+                Đang tải sản phẩm...
+            </p>
+
+            <div class="flex items-center gap-3">
+
+                <label for="sortProducts"
+                       class="text-gray-600 text-sm">
+                    Sắp xếp:
+                </label>
+
+                <select id="sortProducts"
+                    class="border border-gray-200 rounded-xl
+                           px-4 py-3 outline-none
+                           focus:border-pink-400">
+
+                    <option value="default">Mặc định</option>
+                    <option value="priceAsc">Giá thấp đến cao</option>
+                    <option value="priceDesc">Giá cao đến thấp</option>
+                    <option value="nameAsc">Tên A - Z</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <!-- DANH SÁCH SẢN PHẨM -->
+        <div id="categoryProducts"
+            class="grid grid-cols-2 md:grid-cols-3
+                   lg:grid-cols-4 gap-5 md:gap-7">
+
+        </div>
+
+        <!-- KHÔNG CÓ SẢN PHẨM -->
+        <div id="emptyProducts"
+            class="hidden text-center py-20">
+
+            <div class="text-6xl mb-4">
+                🧸
+            </div>
+
+            <h2 class="text-xl font-semibold text-gray-700">
+                Chưa có sản phẩm trong danh mục này
+            </h2>
+
+            <a href="./index.html"
+                class="inline-block mt-6 bg-pink-500
+                       text-white px-6 py-3 rounded-xl
+                       hover:bg-pink-600 transition">
+
+                Quay về trang chủ
+
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER DÙNG CHUNG -->
+    <div id="shared-footer"></div>
+
+
+    <!-- DỮ LIỆU -->
+    <script src="./js/store-data.js"></script>
+    <script src="./js/search.js"></script>
+
+    <!-- SCRIPT DANH MỤC -->
+    <script src="./js/danhmuc.js"></script>
+
+</body>
+</html>

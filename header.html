@@ -1,0 +1,442 @@
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<!-- ================= HEADER ================= -->
+<header class="w-full bg-white">
+    <div class="max-w-[1450px] mx-auto px-4 md:px-6 py-4">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+
+            <!-- LOGO -->
+            <a href="./index.html" class="flex items-center gap-3 shrink-0">
+                <img src="./assets/logo.png"
+                     alt="TRUNG BEAR"
+                     class="w-16 h-16 rounded-full object-cover">
+
+                <div>
+                    <h1 class="text-2xl font-bold text-[#e98a9e]">
+                        TRUNG BEAR
+                    </h1>
+                    <p class="text-sm text-gray-500">
+                        Thế giới gấu bông
+                    </p>
+                </div>
+            </a>
+
+ 
+<!-- TÌM KIẾM -->
+<div id="searchBox" class="relative w-full md:max-w-[600px]">
+
+    <form id="searchForm"
+          class="w-full flex items-center border border-pink-300 rounded-full overflow-hidden bg-white">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Bạn muốn tìm gấu bông nào?"
+            autocomplete="off"
+            class="w-full px-5 py-3 outline-none text-sm">
+
+        <button type="submit"
+                class="bg-[#f9a5b5] px-5 py-3 text-white hover:bg-[#ee8fa3] transition shrink-0">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <span class="ml-1">Tìm</span>
+        </button>
+
+    </form>
+
+    <!-- VÙNG HIỂN THỊ GỢI Ý -->
+    <div id="searchSuggestions"
+         class="hidden absolute top-full left-0 mt-2 w-full bg-white rounded-xl shadow-2xl border border-pink-100 max-h-[400px] overflow-y-auto z-[10000]">
+
+    </div>
+
+</div>
+
+
+            <!-- HOTLINE -->
+            <div class="flex items-center gap-3 shrink-0">
+                <div class="w-12 h-12 rounded-full bg-[#fff0f4] flex items-center justify-center">
+                    <i class="fa-solid fa-phone text-[#e98a9e] text-xl"></i>
+                </div>
+
+                <div>
+                    <p class="text-sm text-gray-500">Hotline</p>
+
+                    <a href="tel:0855110982"
+                       class="font-bold text-[#e98a9e] text-lg">
+                        08.5511.0982
+                    </a>
+                </div>
+            </div>
+
+<!-- GIỎ HÀNG -->
+<a href="./giohang.html"
+class="relative flex items-center gap-2 text-pink-500 hover:text-pink-700 transition">
+
+ <div class="relative">
+     <i class="fa-solid fa-cart-shopping text-2xl"></i>
+
+     <span id="cartBadge"
+           class="absolute -top-2 -right-3 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+         0
+     </span>
+ </div>
+
+ <span class="font-medium hidden sm:block">
+     Giỏ hàng
+ </span>
+
+</a>
+
+
+        </div>
+    </div>
+</header>
+
+<!-- ================= MEGA MENU CỐ ĐỊNH ================= -->
+<nav class="sticky top-0 z-[9999] w-full bg-[#f9a5b5] shadow-md">
+
+    <div class="max-w-[1450px] mx-auto px-2">
+
+        <ul class="flex flex-nowrap items-center justify-center whitespace-nowrap">
+
+            <!-- TRANG CHỦ -->
+            <li class="shrink-0">
+                <a href="./index.html"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    TRANG CHỦ
+                </a>
+            </li>
+
+            <!-- GẤU TEDDY -->
+            <li class="relative group shrink-0">
+
+                <a href="./danhmuc.html?category=Gấu%20Teddy"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    GẤU TEDDY CAO CẤP
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </a>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2
+                            w-[600px] max-w-[95vw]
+                            bg-white shadow-xl rounded-b-xl
+                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                            transition-all duration-300 whitespace-normal">
+
+                    <div class="grid grid-cols-3 gap-8 p-8">
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Gấu Teddy
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu Teddy truyền thống</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu Teddy lông xoắn</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu Teddy khổng lồ</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu Teddy mini</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Theo kích thước
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu 1m</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu 1m2</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu 1m5</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu 2m</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Sản phẩm nổi bật
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Gấu bán chạy</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu mới nhất</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu giá tốt</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20Teddy" class="hover:text-[#e98a9e] transition">Gấu quà tặng</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+            <!-- HOẠT HÌNH -->
+            <li class="relative group shrink-0">
+
+                <a href="./danhmuc.html?category=Hoạt%20hình"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    HOẠT HÌNH
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </a>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2
+                            w-[700px] max-w-[95vw]
+                            bg-white shadow-xl rounded-b-xl
+                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                            transition-all duration-300 whitespace-normal">
+
+                    <div class="grid grid-cols-3 gap-8 p-8">
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Nhân vật hoạt hình
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Doraemon</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Hello Kitty</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Stitch</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Pokémon</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Nhân vật dễ thương
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Kuromi</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">My Melody</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Cinnamoroll</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Totoro</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Khám phá
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Tất cả thú bông hoạt hình</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Thú bông hot trend</a></li>
+                                <li><a href="./danhmuc.html?category=Hoạt%20hình" class="hover:text-[#e98a9e] transition">Thú bông quà tặng</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+            <!-- THÚ BÔNG -->
+            <li class="relative group shrink-0">
+
+                <a href="./danhmuc.html?category=Gấu%20bông"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    THÚ BÔNG
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </a>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2
+                            w-[700px] max-w-[95vw]
+                            bg-white shadow-xl rounded-b-xl
+                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                            transition-all duration-300 whitespace-normal">
+
+                    <div class="grid grid-cols-3 gap-8 p-8">
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Thú bông
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thú bông hình thú</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thú bông động vật</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thú bông mini</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Thú bông theo loại
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Gấu</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Mèo</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thỏ</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Chó</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Mua thú bông
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thú bông đáng yêu</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thú bông cao cấp</a></li>
+                                <li><a href="./danhmuc.html?category=Gấu%20bông" class="hover:text-[#e98a9e] transition">Thú bông quà tặng</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+            <!-- BỘ SƯU TẬP -->
+            <li class="relative group shrink-0">
+
+                <a href="./danhmuc.html?category=bestSeller"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    BỘ SƯU TẬP
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </a>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2
+                            w-[600px] max-w-[95vw]
+                            bg-white shadow-xl rounded-b-xl
+                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                            transition-all duration-300 whitespace-normal">
+
+                    <div class="grid grid-cols-2 gap-8 p-8">
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Bộ sưu tập nổi bật
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Bộ sưu tập Teddy</a></li>
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Bộ sưu tập mùa lễ hội</a></li>
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Bộ sưu tập dễ thương</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Bộ sưu tập theo chủ đề
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Quà tặng sinh nhật</a></li>
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Quà tặng Valentine</a></li>
+                                <li><a href="./danhmuc.html?category=bestSeller" class="hover:text-[#e98a9e] transition">Quà tặng Giáng Sinh</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+            <!-- GỐI BÔNG & PHỤ KIỆN -->
+            <li class="relative group shrink-0">
+
+                <a href="./danhmuc.html?category=Gối%20bông"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    GỐI BÔNG & PHỤ KIỆN
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </a>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2
+                            w-[600px] max-w-[95vw]
+                            bg-white shadow-xl rounded-b-xl
+                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                            transition-all duration-300 whitespace-normal">
+
+                    <div class="grid grid-cols-2 gap-8 p-8">
+
+                        <!-- GỐI BÔNG -->
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Gối bông
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Gối%20bông" class="hover:text-[#e98a9e] transition">Gối ôm</a></li>
+                                <li><a href="./danhmuc.html?category=Gối%20bông" class="hover:text-[#e98a9e] transition">Gối ngủ</a></li>
+                                <li><a href="./danhmuc.html?category=Gối%20bông" class="hover:text-[#e98a9e] transition">Gối hình thú</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- PHỤ KIỆN -->
+                        <div>
+                            <h3 class="font-bold text-[#e98a9e] mb-4 border-b pb-2">
+                                Phụ kiện
+                            </h3>
+
+                            <ul class="space-y-3 text-gray-600">
+                                <li><a href="./danhmuc.html?category=Phụ%20kiện" class="hover:text-[#e98a9e] transition">Móc khóa thú bông</a></li>
+                                <li><a href="./danhmuc.html?category=Phụ%20kiện" class="hover:text-[#e98a9e] transition">Phụ kiện quà tặng</a></li>
+                                <li><a href="./danhmuc.html?category=Phụ%20kiện" class="hover:text-[#e98a9e] transition">Túi quà</a></li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+            </li>
+
+            <!-- CHUYỆN NHÀ GẤU -->
+            <li class="relative group shrink-0">
+
+                <a href="#"
+                   class="block px-3 py-3 font-semibold text-sm text-white hover:bg-[#ee8fa3] transition">
+                    CHUYỆN NHÀ GẤU
+                    <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i>
+                </a>
+
+                <div class="absolute top-full left-1/2 -translate-x-1/2
+                            w-[350px] max-w-[95vw]
+                            bg-white shadow-xl rounded-b-xl
+                            opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                            transition-all duration-300 whitespace-normal">
+
+                    <div class="p-6">
+
+                        <ul class="space-y-4 text-gray-600">
+
+                            <li>
+                                <a href="./index.html#chuyen-nha-gau"
+                                   class="hover:text-[#e98a9e] transition">
+                                    <i class="fa-solid fa-heart mr-2 text-[#e98a9e]"></i>
+                                    Giới thiệu TRUNG BEAR
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./index.html#chuyen-nha-gau"
+                                   class="hover:text-[#e98a9e] transition">
+                                    <i class="fa-solid fa-newspaper mr-2 text-[#e98a9e]"></i>
+                                    Tin tức
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./tra-cuu-don-hang.html"
+                                   class="hover:text-[#e98a9e] transition">
+                                    <i class="fa-solid fa-box mr-2 text-[#e98a9e]"></i>
+                                    Tra cứu đơn hàng
+                                </a>
+                            </li>
+
+                            <li>
+                                <a href="./index.html#chuyen-nha-gau"
+                                   class="hover:text-[#e98a9e] transition">
+                                    <i class="fa-solid fa-phone mr-2 text-[#e98a9e]"></i>
+                                    Liên hệ
+                                </a>
+                            </li>
+
+                        </ul>
+
+                    </div>
+                </div>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>

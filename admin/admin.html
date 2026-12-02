@@ -1,0 +1,1021 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUNG BEAR - Quản trị</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .menu-item {
+            transition: all 0.2s ease;
+        }
+
+        .menu-item:hover {
+            background-color: #fce7f3;
+            color: #db2777;
+        }
+
+        .menu-item.active {
+            background-color: #fce7f3;
+            color: #db2777;
+            font-weight: 600;
+        }
+
+        .modal {
+            backdrop-filter: blur(2px);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+<div class="min-h-screen flex">
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="w-64 bg-white border-r border-gray-200 fixed inset-y-0 left-0 z-40 flex flex-col">
+
+        <div class="p-6 border-b border-gray-100">
+            <h1 class="text-2xl font-bold text-pink-600">TRUNG BEAR</h1>
+            <p class="text-sm text-gray-400 mt-1">Trang quản trị</p>
+        </div>
+
+        <nav class="p-4 space-y-2 flex-1">
+
+            <button onclick="changePage('overview', this)"
+                class="menu-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left">
+                <span>🏠</span>
+                <span>Tổng quan</span>
+            </button>
+
+            <button onclick="changePage('products', this)"
+                class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left">
+                <span>🧸</span>
+                <span>Sản phẩm</span>
+            </button>
+
+            <button onclick="changePage('orders', this)"
+                class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left">
+                <span>📦</span>
+                <span>Đơn hàng</span>
+            </button>
+
+            <button onclick="changePage('customers', this)"
+                class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left">
+                <span>👥</span>
+                <span>Khách hàng</span>
+            </button>
+
+            <button onclick="changePage('categories', this)"
+                class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left">
+                <span>📂</span>
+                <span>Danh mục</span>
+            </button>
+
+            <button onclick="changePage('statistics', this)"
+                class="menu-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left">
+                <span>📊</span>
+                <span>Thống kê</span>
+            </button>
+
+        </nav>
+
+        <div class="p-4 border-t border-gray-100">
+
+            <a href="../index.html"
+                class="block text-center px-4 py-3 rounded-xl bg-gray-100 hover:bg-pink-100 hover:text-pink-600 transition">
+                ← Quay về cửa hàng
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= MAIN ================= -->
+    <main class="flex-1 ml-64 min-w-0">
+
+        <!-- HEADER -->
+        <header class="bg-white border-b border-gray-200 px-8 py-5 flex justify-between items-center">
+
+            <div>
+                <h2 id="pageTitle" class="text-2xl font-bold">
+                    Tổng quan
+                </h2>
+
+                <p class="text-sm text-gray-500 mt-1">
+                    Hệ thống quản trị cửa hàng TRUNG BEAR
+                </p>
+            </div>
+
+            <div class="flex items-center gap-3">
+
+                <div class="w-10 h-10 rounded-full bg-pink-100 flex items-center justify-center">
+                    👤
+                </div>
+
+                <div>
+                    <p class="font-semibold text-sm">Admin</p>
+                    <p class="text-xs text-gray-400">Quản trị viên</p>
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- ================= CONTENT ================= -->
+        <section class="p-8">
+
+            <!-- ================= TỔNG QUAN ================= -->
+            <div id="overviewPage">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-8">
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <p class="text-gray-500 text-sm">Tổng sản phẩm</p>
+                        <h3 id="totalProducts"
+                            class="text-3xl font-bold mt-3 text-pink-600">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <p class="text-gray-500 text-sm">Đơn hàng</p>
+                        <h3 id="totalOrders"
+                            class="text-3xl font-bold mt-3 text-pink-600">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <p class="text-gray-500 text-sm">Khách hàng</p>
+                        <h3 id="totalCustomers"
+                            class="text-3xl font-bold mt-3 text-pink-600">
+                            0
+                        </h3>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-gray-200">
+                        <p class="text-gray-500 text-sm">Doanh thu</p>
+                        <h3 id="totalRevenue"
+                            class="text-3xl font-bold mt-3 text-pink-600">
+                            0đ
+                        </h3>
+                    </div>
+
+                </div>
+
+                <!-- WELCOME -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-8">
+
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+
+                        <div>
+
+                            <h3 class="text-2xl font-bold mb-3">
+                                Chào mừng đến trang quản trị TRUNG BEAR 🧸
+                            </h3>
+
+                            <p class="text-gray-500 leading-relaxed">
+                                Quản lý sản phẩm, đơn hàng, khách hàng
+                                và theo dõi hoạt động của cửa hàng tại đây.
+                            </p>
+
+                            <button onclick="changePage('products')"
+                                class="mt-6 bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-xl transition">
+                                Quản lý sản phẩm
+                            </button>
+
+                        </div>
+
+                        <div class="text-8xl">
+                            🧸
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= CÁC TRANG ================= -->
+            <div id="otherPage" class="hidden">
+
+                <!-- ================= SẢN PHẨM ================= -->
+                <div id="productsPage" class="hidden">
+
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+
+                        <div>
+                            <h3 class="text-xl font-bold">
+                                Danh sách sản phẩm
+                            </h3>
+
+                            <p class="text-sm text-gray-500 mt-1">
+                                Quản lý sản phẩm của cửa hàng
+                            </p>
+                        </div>
+
+                        <button onclick="openProductModal()"
+                            class="px-5 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-xl font-medium transition">
+                            + Thêm sản phẩm
+                        </button>
+
+                    </div>
+
+                    <!-- TÌM KIẾM -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 mb-6">
+
+                        <div class="flex flex-col md:flex-row gap-4">
+
+                            <input id="productSearch"
+                                type="text"
+                                placeholder="Tìm theo tên sản phẩm..."
+                                class="flex-1 px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200">
+
+                            <select id="productCategoryFilter"
+                                class="px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200">
+
+                                <option value="">
+                                    Tất cả danh mục
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BẢNG SẢN PHẨM -->
+                    <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+
+                        <div class="overflow-x-auto">
+
+                            <table class="min-w-full text-sm">
+
+                                <thead class="bg-gray-50 text-gray-500">
+
+                                    <tr>
+                                        <th class="px-5 py-4 text-left">Sản phẩm</th>
+                                        <th class="px-5 py-4 text-left">Danh mục</th>
+                                        <th class="px-5 py-4 text-left">Giá</th>
+                                        <th class="px-5 py-4 text-left">Tồn kho</th>
+                                        <th class="px-5 py-4 text-center">Bán chạy</th>
+                                        <th class="px-5 py-4 text-center">Thao tác</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="productTableBody"
+                                    class="divide-y divide-gray-100">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div id="productEmpty"
+                            class="hidden text-center py-12 text-gray-400">
+                            Không tìm thấy sản phẩm.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= ĐƠN HÀNG ================= -->
+                <div id="ordersPage" class="hidden">
+
+                    <div class="mb-6">
+
+                        <h3 class="text-xl font-bold">
+                            Quản lý đơn hàng
+                        </h3>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            Theo dõi và xử lý đơn hàng của khách hàng
+                        </p>
+
+                    </div>
+
+                    <!-- THỐNG KÊ ĐƠN -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+
+                        <div class="bg-white rounded-2xl p-5 border border-gray-200">
+                            <p class="text-sm text-gray-500">Tổng đơn hàng</p>
+                            <h3 id="orderStatTotal"
+                                class="text-2xl font-bold text-pink-600 mt-2">
+                                0
+                            </h3>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-gray-200">
+                            <p class="text-sm text-gray-500">Chờ xác nhận</p>
+                            <h3 id="orderStatPending"
+                                class="text-2xl font-bold text-yellow-600 mt-2">
+                                0
+                            </h3>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-gray-200">
+                            <p class="text-sm text-gray-500">Đang giao</p>
+                            <h3 id="orderStatShipping"
+                                class="text-2xl font-bold text-blue-600 mt-2">
+                                0
+                            </h3>
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-gray-200">
+                            <p class="text-sm text-gray-500">Hoàn thành</p>
+                            <h3 id="orderStatCompleted"
+                                class="text-2xl font-bold text-green-600 mt-2">
+                                0
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <!-- TÌM KIẾM -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 mb-6">
+
+                        <div class="flex flex-col md:flex-row gap-4">
+
+                            <input id="orderSearch"
+                                type="text"
+                                placeholder="Tìm mã đơn, tên khách hàng, số điện thoại..."
+                                class="flex-1 px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200">
+
+                            <select id="orderStatusFilter"
+                                class="px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200">
+
+                                <option value="">Tất cả trạng thái</option>
+                                <option value="Chờ xác nhận">Chờ xác nhận</option>
+                                <option value="Đã xác nhận">Đã xác nhận</option>
+                                <option value="Đang giao">Đang giao</option>
+                                <option value="Hoàn thành">Hoàn thành</option>
+                                <option value="Đã hủy">Đã hủy</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BẢNG ĐƠN -->
+                    <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+
+                        <div class="overflow-x-auto">
+
+                            <table class="min-w-[1000px] w-full text-sm">
+
+                                <thead class="bg-gray-50 text-gray-500">
+
+                                    <tr>
+                                        <th class="px-5 py-4 text-left">Mã đơn</th>
+                                        <th class="px-5 py-4 text-left">Khách hàng</th>
+                                        <th class="px-5 py-4 text-left">Số điện thoại</th>
+                                        <th class="px-5 py-4 text-left">Ngày đặt</th>
+                                        <th class="px-5 py-4 text-left">Tổng tiền</th>
+                                        <th class="px-5 py-4 text-left">Trạng thái</th>
+                                        <th class="px-5 py-4 text-center">Thao tác</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="orderTableBody"
+                                    class="divide-y divide-gray-100">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div id="orderEmpty"
+                            class="hidden text-center py-12 text-gray-400">
+                            Không tìm thấy đơn hàng.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= KHÁCH HÀNG ================= -->
+                <div id="customersPage" class="hidden">
+
+                    <div class="mb-6">
+
+                        <h3 class="text-xl font-bold">
+                            Quản lý khách hàng
+                        </h3>
+
+                        <p class="text-sm text-gray-500 mt-1">
+                            Theo dõi thông tin và lịch sử mua hàng của khách hàng
+                        </p>
+
+                    </div>
+
+                    <!-- THỐNG KÊ KHÁCH -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+
+                        <div class="bg-white rounded-2xl p-5 border border-gray-200">
+
+                            <p class="text-sm text-gray-500">
+                                Tổng khách hàng
+                            </p>
+
+                            <h3 id="customerStatTotal"
+                                class="text-3xl font-bold text-pink-600 mt-2">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-white rounded-2xl p-5 border border-gray-200">
+
+                            <p class="text-sm text-gray-500">
+                                Khách đã mua hàng
+                            </p>
+
+                            <h3 id="customerStatPurchased"
+                                class="text-3xl font-bold text-green-600 mt-2">
+                                0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TÌM KHÁCH -->
+                    <div class="bg-white border border-gray-200 rounded-2xl p-5 mb-6">
+
+                        <input id="customerSearch"
+                            type="text"
+                            placeholder="Tìm theo tên khách hàng hoặc số điện thoại..."
+                            class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200">
+
+                    </div>
+
+                    <!-- BẢNG KHÁCH -->
+                    <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden">
+
+                        <div class="overflow-x-auto">
+
+                            <table class="min-w-[1000px] w-full text-sm">
+
+                                <thead class="bg-gray-50 text-gray-500">
+
+                                    <tr>
+                                        <th class="px-5 py-4 text-left">Khách hàng</th>
+                                        <th class="px-5 py-4 text-left">Điện thoại</th>
+                                        <th class="px-5 py-4 text-left">Số đơn</th>
+                                        <th class="px-5 py-4 text-left">Tổng chi tiêu</th>
+                                        <th class="px-5 py-4 text-left">Đơn gần nhất</th>
+                                        <th class="px-5 py-4 text-center">Thao tác</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="customerTableBody"
+                                    class="divide-y divide-gray-100">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div id="customerEmpty"
+                            class="hidden text-center py-12 text-gray-400">
+
+                            <div class="text-5xl mb-4">🧸</div>
+                            <p>Chưa tìm thấy khách hàng.</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= DANH MỤC ================= -->
+                <div id="categoriesPage" class="hidden">
+
+                    <div class="bg-white rounded-2xl border border-gray-200 p-6">
+
+                        <!-- TIÊU ĐỀ -->
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4 mb-6">
+
+                            <div>
+
+                                <h3 class="text-xl font-bold text-gray-800">
+                                    Quản lý danh mục
+                                </h3>
+
+                                <p class="text-sm text-gray-500 mt-1">
+                                    Quản lý các danh mục sản phẩm
+                                </p>
+
+                            </div>
+
+                            <button onclick="openCategoryModal()"
+                                class="px-5 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-xl transition">
+                                + Thêm danh mục
+                            </button>
+
+                        </div>
+
+                        <!-- THỐNG KÊ DANH MỤC -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+
+                            <div class="bg-pink-50 rounded-2xl p-5">
+
+                                <p class="text-sm text-gray-500">
+                                    Tổng danh mục
+                                </p>
+
+                                <h3 id="categoryStatTotal"
+                                    class="text-3xl font-bold text-pink-600 mt-3">
+                                    0
+                                </h3>
+
+                            </div>
+
+                            <div class="bg-blue-50 rounded-2xl p-5">
+
+                                <p class="text-sm text-gray-500">
+                                    Danh mục có sản phẩm
+                                </p>
+
+                                <h3 id="categoryStatActive"
+                                    class="text-3xl font-bold text-blue-600 mt-3">
+                                    0
+                                </h3>
+
+                            </div>
+
+                            <div class="bg-green-50 rounded-2xl p-5">
+
+                                <p class="text-sm text-gray-500">
+                                    Tổng sản phẩm
+                                </p>
+
+                                <h3 id="categoryStatProducts"
+                                    class="text-3xl font-bold text-green-600 mt-3">
+                                    0
+                                </h3>
+
+                            </div>
+
+                        </div>
+
+                        <!-- BẢNG DANH MỤC -->
+                        <div class="overflow-x-auto">
+
+                            <table class="min-w-full text-sm">
+
+                                <thead class="bg-pink-50 text-gray-600">
+
+                                    <tr>
+                                        <th class="px-5 py-4 text-left">Tên danh mục</th>
+                                        <th class="px-5 py-4 text-left">Mã danh mục</th>
+                                        <th class="px-5 py-4 text-left">Số sản phẩm</th>
+                                        <th class="px-5 py-4 text-center">Thao tác</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="categoryTableBody"
+                                    class="divide-y divide-gray-100">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div id="categoryEmpty"
+                            class="hidden text-center py-12 text-gray-400">
+                            Chưa có danh mục nào.
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= THỐNG KÊ ================= -->
+                <div id="statisticsPage" class="hidden">
+
+                    <!-- THỐNG KÊ TỔNG -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-200">
+
+                            <p class="text-gray-500 text-sm">
+                                Tổng doanh thu
+                            </p>
+
+                            <h3 id="statRevenue"
+                                class="text-2xl font-bold text-pink-600 mt-3">
+                                0đ
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-200">
+
+                            <p class="text-gray-500 text-sm">
+                                Đơn hoàn thành
+                            </p>
+
+                            <h3 id="statCompletedOrders"
+                                class="text-2xl font-bold text-green-600 mt-3">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-200">
+
+                            <p class="text-gray-500 text-sm">
+                                Sản phẩm
+                            </p>
+
+                            <h3 id="statProducts"
+                                class="text-2xl font-bold text-blue-600 mt-3">
+                                0
+                            </h3>
+
+                        </div>
+
+                        <div class="bg-white p-6 rounded-2xl border border-gray-200">
+
+                            <p class="text-gray-500 text-sm">
+                                Khách hàng
+                            </p>
+
+                            <h3 id="statCustomers"
+                                class="text-2xl font-bold text-purple-600 mt-3">
+                                0
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TRẠNG THÁI ĐƠN -->
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 mb-6">
+
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">
+                            Thống kê trạng thái đơn hàng
+                        </h3>
+
+                        <div id="statOrderStatus"
+                            class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                        </div>
+
+                    </div>
+
+                    <!-- DOANH THU THEO THÁNG -->
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200 mb-6">
+
+                        <h3 class="text-xl font-bold text-gray-800 mb-6">
+                            Doanh thu theo tháng
+                        </h3>
+
+                        <div id="statMonthlyRevenue"
+                            class="space-y-5">
+                        </div>
+
+                        <p id="statMonthlyEmpty"
+                            class="hidden text-center text-gray-400 py-5">
+                            Chưa có dữ liệu doanh thu.
+                        </p>
+
+                    </div>
+
+                    <!-- SẢN PHẨM BÁN CHẠY -->
+                    <div class="bg-white p-6 rounded-2xl border border-gray-200">
+
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">
+                            Sản phẩm bán chạy
+                        </h3>
+
+                        <p class="text-sm text-gray-400 mb-6">
+                            Các sản phẩm được quản trị viên đánh dấu bán chạy.
+                        </p>
+
+                        <div class="overflow-x-auto">
+
+                            <table class="min-w-full text-sm">
+
+                                <thead class="bg-pink-50 text-gray-600">
+
+                                    <tr>
+                                        <th class="px-5 py-4 text-left">Sản phẩm</th>
+                                        <th class="px-5 py-4 text-left">Danh mục</th>
+                                        <th class="px-5 py-4 text-left">Giá</th>
+                                        <th class="px-5 py-4 text-left">Tồn kho</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody id="statBestSellerBody"
+                                    class="divide-y divide-gray-100">
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <p id="statBestSellerEmpty"
+                            class="hidden text-center py-8 text-gray-400">
+                            Chưa có sản phẩm bán chạy.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- ================= GENERIC ================= -->
+                <div id="genericPage" class="hidden">
+
+                    <div class="bg-white border border-gray-200 rounded-2xl p-8">
+
+                        <h3 id="otherPageTitle"
+                            class="text-xl font-semibold mb-3">
+                            Chức năng
+                        </h3>
+
+                        <p class="text-gray-500">
+                            Chức năng này sẽ được xây dựng ở bước tiếp theo.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- =====================================================
+     MODAL SẢN PHẨM
+===================================================== -->
+<div id="productModal"
+    class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 modal">
+
+    <div class="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+
+        <!-- HEADER MODAL -->
+        <div class="flex items-center justify-between p-6 border-b border-gray-100">
+
+            <h3 id="productModalTitle"
+                class="text-xl font-bold">
+                Thêm sản phẩm
+            </h3>
+
+            <button onclick="closeProductModal()"
+                class="text-gray-400 hover:text-gray-700 text-2xl">
+                &times;
+            </button>
+
+        </div>
+
+        <!-- FORM -->
+        <form id="productForm" class="p-6 space-y-5">
+
+            <input type="hidden" id="editProductId">
+
+            <!-- TÊN -->
+            <div>
+
+                <label class="block text-sm font-medium mb-2">
+                    Tên sản phẩm
+                </label>
+
+                <input id="productName"
+                    type="text"
+                    required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                    placeholder="Nhập tên sản phẩm">
+
+            </div>
+
+            <!-- DANH MỤC -->
+            <div>
+
+                <label class="block text-sm font-medium mb-2">
+                    Danh mục sản phẩm
+                </label>
+
+                <select id="productCategory"
+                    required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200">
+
+                    <option value="">
+                        -- Chọn danh mục --
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- GIÁ -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                <div>
+
+                    <label class="block text-sm font-medium mb-2">
+                        Giá bán
+                    </label>
+
+                    <input id="productPrice"
+                        type="number"
+                        min="0"
+                        required
+                        class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                        placeholder="Giá bán">
+
+                </div>
+
+                <div>
+
+                    <label class="block text-sm font-medium mb-2">
+                        Giá cũ
+                    </label>
+
+                    <input id="productOldPrice"
+                        type="number"
+                        min="0"
+                        class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                        placeholder="Giá cũ">
+
+                </div>
+
+            </div>
+
+            <!-- TỒN KHO -->
+            <div>
+
+                <label class="block text-sm font-medium mb-2">
+                    Số lượng tồn kho
+                </label>
+
+                <input id="productStock"
+                    type="number"
+                    min="0"
+                    required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                    placeholder="Số lượng">
+
+            </div>
+
+            <!-- ẢNH -->
+            <div>
+
+                <label class="block text-sm font-medium mb-2">
+                    Đường dẫn ảnh
+                </label>
+
+                <input id="productImage"
+                    type="text"
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                    placeholder="assets/ten-anh.jpg">
+
+            </div>
+
+            <!-- MÔ TẢ -->
+            <div>
+
+                <label class="block text-sm font-medium mb-2">
+                    Mô tả sản phẩm
+                </label>
+
+                <textarea id="productDescription"
+                    rows="4"
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                    placeholder="Nhập mô tả sản phẩm"></textarea>
+            </div>
+            <!-- BÁN CHẠY -->
+            <div>
+                <label class="flex items-center gap-3 cursor-pointer">
+                    <input id="productBestSeller"
+                        type="checkbox"
+                        class="w-5 h-5 accent-pink-600">
+                    <span class="text-sm font-medium">
+                        Đánh dấu sản phẩm bán chạy
+                    </span>
+                </label>
+            </div>
+            <!-- BUTTON -->
+            <div class="flex justify-end gap-3 pt-4 border-t border-gray-100">
+                <button type="button"
+                    onclick="closeProductModal()"
+                    class="px-5 py-3 bg-gray-100 hover:bg-gray-200 rounded-xl transition">
+                    Hủy
+                </button>
+                <button type="submit"
+                    class="px-5 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-xl transition">
+                    Lưu sản phẩm
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!--  MODAL DANH MỤC -->
+<div id="categoryModal"
+    class="hidden fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 modal">
+    <div class="bg-white rounded-2xl w-full max-w-lg p-6">
+        <!-- HEADER -->
+        <div class="flex items-center justify-between mb-6">
+            <h3 id="categoryModalTitle"
+                class="text-xl font-bold text-gray-800">
+                Thêm danh mục
+            </h3>
+            <button onclick="closeCategoryModal()"
+                class="text-gray-400 hover:text-gray-700 text-2xl">
+                &times;
+            </button>
+        </div>
+        <!-- FORM -->
+        <form id="categoryForm" class="space-y-5">
+            <input type="hidden" id="editCategoryId">
+            <!-- TÊN -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Tên danh mục
+                </label>
+
+                <input id="categoryName"
+                    type="text"
+                    required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                    placeholder="Ví dụ: Gấu Teddy">
+            </div>
+
+            <!-- MÃ -->
+            <div>
+                <label class="block text-sm font-medium mb-2">
+                    Mã danh mục
+                </label>
+
+                <input id="categoryCode"
+                    type="text"
+                    required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-pink-200"
+                    placeholder="Ví dụ: gau-teddy">
+
+            </div>
+            <p class="text-xs text-gray-400">
+                Mã danh mục không được trùng với danh mục khác.
+            </p>
+            <!-- BUTTON -->
+            <div class="flex justify-end gap-3 pt-4 border-t">
+
+                <button type="button"
+                    onclick="closeCategoryModal()"
+                    class="px-5 py-3 bg-gray-100 hover:bg-gray-200 rounded-xl transition">
+                    Hủy
+                </button>
+
+                <button type="submit"
+                    class="px-5 py-3 bg-pink-600 hover:bg-pink-700 text-white rounded-xl transition">
+                    Lưu danh mục
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<!-- MODAL CHI TIẾT ĐƠN HÀNG / KHÁCH HÀNG -->
+<div id="orderDetailModal"
+    class="hidden fixed inset-0 z-[60] bg-black/40 flex items-center justify-center p-4 modal">
+
+    <div class="bg-white rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto">
+
+        <!-- HEADER -->
+        <div class="flex items-center justify-between p-6 border-b">
+
+            <h3 class="text-xl font-bold">
+                Chi tiết
+            </h3>
+
+            <button onclick="closeAdminOrderModal()"
+                class="text-gray-400 hover:text-gray-700 text-2xl">
+                &times;
+            </button>
+
+        </div>
+        <!-- CONTENT -->
+        <div id="orderDetailContent" class="p-6"></div>
+
+    </div>
+</div>
+<script src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết sản phẩm | TRUNG BEAR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-white">
+
+<!-- HEADER DÙNG CHUNG -->
+<div id="shared-header"></div>
+
+<!-- ================= MAIN ================= -->
+<main class="bg-white">
+
+    <section class="bg-[#fff8fa] py-8 md:py-12">
+
+        <div class="max-w-[1450px] mx-auto px-4 md:px-6">
+
+            <!-- BREADCRUMB -->
+            <div class="flex items-center gap-2 text-sm text-gray-500 mb-6">
+                <a href="index.html" class="hover:text-[#f58fa5]">Trang chủ</a>
+                <span>›</span>
+                <span id="breadcrumbCategory">Sản phẩm</span>
+                <span>›</span>
+                <span id="breadcrumbName" class="text-gray-700">Chi tiết sản phẩm</span>
+            </div>
+
+            <!-- NOT FOUND -->
+            <div id="productNotFound" class="hidden bg-white rounded-3xl shadow-sm p-10 text-center">
+                <div class="text-5xl mb-4">🧸</div>
+                <h1 class="text-2xl font-bold text-gray-800">Không tìm thấy sản phẩm</h1>
+                <p class="mt-2 text-gray-500">Sản phẩm bạn đang tìm có thể đã được thay đổi hoặc không tồn tại.</p>
+                <a href="index.html" class="inline-flex mt-6 px-6 py-3 rounded-full bg-[#f58fa5] text-white font-semibold hover:bg-[#ee7892] transition">
+                    Quay lại trang chủ
+                </a>
+            </div>
+
+            <!-- PRODUCT -->
+            <div id="productDetail" class="grid lg:grid-cols-2 gap-8 lg:gap-12">
+
+                <!-- GALLERY -->
+                <div>
+                    <div class="relative aspect-square rounded-3xl overflow-hidden bg-white shadow-sm">
+                        <img id="mainProductImage" src="" alt="" class="w-full h-full object-cover">
+                        <span id="productBadge" class="hidden absolute top-5 left-5 px-4 py-2 rounded-full bg-[#f58fa5] text-white text-sm font-bold"></span>
+                    </div>
+
+                    <div id="thumbnailList" class="grid grid-cols-4 gap-3 mt-4"></div>
+                </div>
+
+                <!-- INFO -->
+                <div class="bg-white rounded-3xl p-6 md:p-8 shadow-sm">
+
+                    <p id="productCategory" class="text-sm font-medium text-gray-400"></p>
+
+                    <h1 id="productName" class="mt-2 text-3xl md:text-4xl font-bold text-gray-800 leading-tight"></h1>
+
+                    <div class="flex items-center gap-3 mt-4">
+                        <span id="productRating" class="text-yellow-400 tracking-wide">★★★★★</span>
+                        <span id="productReviews" class="text-sm text-gray-400"></span>
+                        <span class="text-gray-300">|</span>
+                        <span id="productStock" class="text-sm text-green-600 font-medium"></span>
+                    </div>
+
+                    <div class="mt-6 flex flex-wrap items-end gap-3">
+                        <span id="productPrice" class="text-3xl font-extrabold text-[#f58fa5]"></span>
+                        <span id="productOldPrice" class="hidden text-lg text-gray-400 line-through"></span>
+                        <span id="productDiscount" class="hidden px-2.5 py-1 rounded-full bg-pink-100 text-[#f58fa5] text-sm font-bold"></span>
+                    </div>
+
+                    <div class="h-px bg-gray-100 my-7"></div>
+
+                    <!-- SIZE -->
+                    <div>
+                        <p class="font-bold text-gray-800 mb-3">Kích thước</p>
+                        <div id="sizeList" class="flex flex-wrap gap-3"></div>
+                    </div>
+
+                    <!-- QUANTITY -->
+                    <div class="mt-6">
+                        <p class="font-bold text-gray-800 mb-3">Số lượng</p>
+
+                        <div class="inline-flex items-center border border-gray-200 rounded-xl overflow-hidden">
+                            <button id="minusBtn" type="button" class="w-11 h-11 text-xl text-gray-600 hover:bg-gray-50">−</button>
+
+                            <input id="quantityInput" type="number" value="1" min="1"
+                                   class="w-14 h-11 text-center outline-none border-x border-gray-200">
+
+                            <button id="plusBtn" type="button" class="w-11 h-11 text-xl text-gray-600 hover:bg-gray-50">+</button>
+                        </div>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="grid sm:grid-cols-2 gap-3 mt-7">
+                        <button id="addCartBtn" type="button"
+                                class="h-12 rounded-xl border-2 border-[#f58fa5] text-[#f58fa5] font-bold hover:bg-pink-50 transition">
+                            🛒 Thêm vào giỏ
+                        </button>
+
+                        <button id="buyNowBtn" type="button"
+                                class="h-12 rounded-xl bg-[#f58fa5] text-white font-bold hover:bg-[#ee7892] transition">
+                            Mua ngay
+                        </button>
+                    </div>
+
+                    <!-- DELIVERY -->
+                    <div class="grid grid-cols-2 gap-3 mt-6">
+                        <div class="rounded-2xl bg-[#fff8fa] p-4">
+                            <div class="font-bold text-gray-800">🚚 Giao hàng</div>
+                            <p class="text-sm text-gray-500 mt-1">Đóng gói cẩn thận, giao hàng toàn quốc.</p>
+                        </div>
+
+                        <div class="rounded-2xl bg-[#fff8fa] p-4">
+                            <div class="font-bold text-gray-800">💗 Đổi trả</div>
+                            <p class="text-sm text-gray-500 mt-1">Hỗ trợ khi sản phẩm có lỗi từ cửa hàng.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mt-10 bg-white rounded-3xl shadow-sm overflow-hidden">
+
+                <div class="px-6 md:px-8 py-5 border-b border-gray-100">
+                    <h2 class="text-2xl font-bold text-[#f58fa5]">Mô tả sản phẩm</h2>
+                </div>
+
+                <div class="px-6 md:px-8 py-7 grid lg:grid-cols-2 gap-8">
+
+                    <div>
+                        <p id="productDescription" class="text-gray-600 leading-7"></p>
+                    </div>
+
+                    <div>
+                        <ul id="productDetails" class="space-y-3 text-gray-600"></ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- RELATED -->
+            <section class="mt-12 pb-16">
+
+                <div class="flex items-end justify-between mb-6">
+                    <div>
+                        <p class="text-sm font-semibold text-[#f58fa5] uppercase tracking-wider">Gợi ý cho bạn</p>
+                        <h2 class="mt-1 text-3xl font-bold text-gray-800">Sản phẩm liên quan</h2>
+                    </div>
+
+                    <a href="index.html#san-pham" class="text-[#f58fa5] font-semibold hover:underline">
+                        Xem tất cả →
+                    </a>
+                </div>
+
+                <div id="relatedProducts" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+
+            </section>
+
+        </div>
+    </section>
+</main>
+
+
+
+<!-- POPUP THANH TOÁN - PHẦN BỔ SUNG, KHÔNG ĐỔI GIAO DIỆN TRANG -->
+
+<div id="paymentModal"
+     class="hidden fixed inset-0 z-[2000] bg-black/50 flex items-center justify-center p-4">
+
+    <div class="bg-white w-full max-w-[650px] max-h-[90vh] overflow-y-auto rounded-2xl shadow-2xl">
+
+        <!-- HEADER POPUP -->
+        <div class="flex items-center justify-between p-5 border-b">
+            <h2 class="text-2xl font-bold text-[#f58fa5]">Đặt hàng</h2>
+
+            <button id="closePaymentModal"
+                    type="button"
+                    class="text-gray-500 hover:text-red-500 text-3xl">
+                &times;
+            </button>
+        </div>
+
+        <!-- FORM -->
+        <form id="paymentForm" class="p-6">
+
+            <!-- PRODUCT -->
+            <div id="orderProductInfo" class="bg-[#fff8fa] p-4 rounded-xl mb-5"></div>
+
+            <!-- CUSTOMER -->
+            <h3 class="font-bold text-gray-800 mb-3">Thông tin khách hàng</h3>
+
+            <div class="space-y-4">
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Họ và tên *</label>
+                    <input id="customerName" type="text" required
+                           placeholder="Nhập họ tên"
+                           class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-[#f58fa5]">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Số điện thoại *</label>
+                    <input id="customerPhone" type="tel" required
+                           pattern="[0-9]{10,11}"
+                           placeholder="Nhập số điện thoại"
+                           class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-[#f58fa5]">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Địa chỉ giao hàng *</label>
+                    <textarea id="customerAddress" required rows="3"
+                              placeholder="Số nhà, đường, phường/xã, tỉnh/thành phố"
+                              class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-[#f58fa5]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium mb-1">Ghi chú</label>
+                    <textarea id="customerNote" rows="2"
+                              placeholder="Ghi chú cho cửa hàng (nếu có)"
+                              class="w-full border border-gray-300 rounded-xl px-4 py-3 outline-none focus:border-[#f58fa5]"></textarea>
+                </div>
+
+            </div>
+
+            <!-- PAYMENT -->
+            <div class="mt-6">
+                <h3 class="font-bold text-gray-800 mb-3">Phương thức thanh toán</h3>
+
+                <div class="space-y-3">
+
+                    <!-- COD -->
+                    <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:border-[#f58fa5]">
+                        <input type="radio" name="paymentMethod" value="COD" checked class="accent-[#f58fa5]">
+
+                        <div>
+                            <p class="font-semibold text-gray-800">Thanh toán khi nhận hàng (COD)</p>
+                            <p class="text-sm text-gray-500">Thanh toán tiền cho nhân viên giao hàng.</p>
+                        </div>
+                    </label>
+
+                    <!-- BANK -->
+                    <label class="flex items-center gap-3 p-4 border rounded-xl cursor-pointer hover:border-[#f58fa5]">
+                        <input type="radio" name="paymentMethod" value="BANK" class="accent-[#f58fa5]">
+
+                        <div>
+                            <p class="font-semibold text-gray-800">Chuyển khoản ngân hàng</p>
+                            <p class="text-sm text-gray-500">Chuyển khoản trước khi cửa hàng xác nhận đơn.</p>
+                        </div>
+                    </label>
+
+                </div>
+            </div>
+
+            <!-- BANK -->
+            <div id="bankTransferInfo"
+                 class="hidden mt-4 p-5 rounded-xl border border-pink-200 bg-[#fff8fa]">
+                 <!-- MÃ QR CHUYỂN KHOẢN -->
+<div class="flex justify-center mb-4">
+    <div class="bg-white p-3 rounded-xl border shadow-sm">
+        <img src="./assets/QRTHANHTOAN.jpg"
+             alt="QR chuyển khoản"
+             class="w-[220px] h-[220px] object-contain">
+    </div>
+</div>
+
+<p class="text-center text-sm text-gray-500 mb-4">
+    Quét mã QR để chuyển khoản nhanh
+</p>
+
+                <h3 class="font-bold text-[#f58fa5] text-lg mb-3">Thông tin chuyển khoản</h3>
+
+                <div class="space-y-2 text-gray-700">
+
+                    <p>
+                        <span class="font-semibold">Ngân hàng:</span>
+                        <span id="bankNameDisplay"></span>
+                    </p>
+
+                    <p>
+                        <span class="font-semibold">Chủ tài khoản:</span>
+                        <span id="bankAccountNameDisplay"></span>
+                    </p>
+
+                    <p>
+                        <span class="font-semibold">Số tài khoản:</span>
+                        <span id="bankAccountNumberDisplay"></span>
+                    </p>
+
+                    <p>
+                        <span class="font-semibold">Số tiền:</span>
+                        <span id="bankAmountDisplay" class="font-bold text-[#f58fa5]"></span>
+                    </p>
+
+                    <p class="font-semibold">Nội dung chuyển khoản:</p>
+
+                    <div class="flex gap-2">
+                        <input id="bankTransferNote" readonly
+                               class="flex-1 min-w-0 border rounded-lg px-3 py-2 bg-white">
+
+                        <button id="copyTransferNote" type="button"
+                                class="px-4 rounded-lg bg-[#f58fa5] text-white font-semibold">
+                            Copy
+                        </button>
+                    </div>
+
+                </div>
+
+                <p class="text-sm text-gray-500 mt-4">
+                    Vui lòng chuyển khoản đúng số tiền và nội dung.
+                    Đơn hàng sẽ được cửa hàng xác nhận sau khi kiểm tra thanh toán.
+                </p>
+            </div>
+
+            <!-- TOTAL -->
+            <div class="mt-6 border-t pt-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600">Tổng thanh toán</span>
+
+                    <span id="orderTotal" class="text-2xl font-bold text-[#f58fa5]"></span>
+                </div>
+            </div>
+
+            <!-- BUTTON -->
+            <div class="grid grid-cols-2 gap-3 mt-6">
+
+                <button id="cancelPayment" type="button"
+                        class="h-12 border rounded-xl font-semibold text-gray-600 hover:bg-gray-50">
+                    Quay lại
+                </button>
+
+                <button type="submit"
+                        class="h-12 bg-[#f58fa5] text-white font-bold rounded-xl hover:bg-[#ee7892]">
+                    Xác nhận đặt hàng
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<!-- FOOTER DÙNG CHUNG -->
+<div id="shared-footer"></div>
+<!-- ================= JS ================= -->
+<script src="./js/store-data.js"></script>
+<script src="./js/search.js"></script>
+<script src="./js/chitietsanpham.js"></script>
+</body>
+</html>

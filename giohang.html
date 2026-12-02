@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng | TRUNG BEAR</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="bg-[#fff8fa] text-gray-800">
+
+    <!-- HEADER -->
+    <div id="shared-header"></div>
+
+    <!-- MAIN -->
+    <main class="max-w-[1450px] mx-auto px-4 md:px-8 py-10">
+
+        <!-- BREADCRUMB -->
+        <div class="text-sm text-gray-500 mb-6">
+            <a href="./index.html" class="hover:text-pink-500">Trang chủ</a>
+            <span class="mx-2">/</span>
+            <span class="text-pink-500 font-medium">Giỏ hàng</span>
+        </div>
+
+        <h1 class="text-3xl font-bold text-[#e87996] mb-8">
+            <i class="fa-solid fa-cart-shopping mr-2"></i>
+            Giỏ hàng của bạn
+        </h1>
+
+        <!-- GIỎ HÀNG -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- DANH SÁCH SẢN PHẨM -->
+            <div class="lg:col-span-2">
+
+                <div class="bg-white rounded-2xl shadow-sm border border-pink-100 overflow-hidden">
+
+                    <div class="hidden md:grid grid-cols-12 gap-4 bg-[#ffe6ed] px-6 py-4 font-semibold text-gray-700">
+                        <div class="col-span-6">Sản phẩm</div>
+                        <div class="col-span-2 text-center">Đơn giá</div>
+                        <div class="col-span-2 text-center">Số lượng</div>
+                        <div class="col-span-2 text-center">Thành tiền</div>
+                    </div>
+
+                    <div id="cartItems" class="divide-y divide-pink-100">
+                    </div>
+
+                </div>
+
+                <!-- TIẾP TỤC MUA HÀNG -->
+                <div class="mt-6">
+                    <a href="./index.html"
+                       class="inline-flex items-center gap-2 text-pink-500 hover:text-pink-700 font-medium">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Tiếp tục mua hàng
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- TỔNG ĐƠN HÀNG -->
+            <div class="lg:col-span-1">
+
+                <div class="bg-white rounded-2xl shadow-sm border border-pink-100 p-6 sticky top-24">
+
+                    <h2 class="text-xl font-bold mb-5 text-gray-800">
+                        Tổng đơn hàng
+                    </h2>
+
+                    <div class="flex justify-between mb-4 text-gray-600">
+                        <span>Số lượng sản phẩm</span>
+                        <span id="cartTotalQuantity">0</span>
+                    </div>
+
+                    <div class="flex justify-between mb-4 text-gray-600">
+                        <span>Tạm tính</span>
+                        <span id="cartSubtotal">0đ</span>
+                    </div>
+
+                    <div class="border-t border-pink-100 pt-4 mt-4">
+                        <div class="flex justify-between items-center gap-3">
+                            <span class="font-semibold text-gray-800">
+                                Tổng tiền
+                            </span>
+
+                            <span id="cartTotal"
+                                  class="text-xl font-bold text-pink-500">
+                                0đ
+                            </span>
+                        </div>
+                    </div>
+
+                    <button id="checkoutBtn"
+                            class="w-full mt-6 bg-[#f48ca7] hover:bg-[#e87596] text-white py-3 rounded-xl font-bold transition duration-300 disabled:bg-gray-300 disabled:cursor-not-allowed"
+                            disabled>
+                        <i class="fa-solid fa-credit-card mr-2"></i>
+                        Tiến hành đặt hàng
+                    </button>
+
+                    <p class="text-xs text-gray-400 mt-4 text-center">
+                        Vui lòng kiểm tra sản phẩm và số lượng trước khi đặt hàng.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+<!-- ================= POPUP ĐẶT HÀNG ================= -->
+<div id="checkoutModal"
+     class="fixed inset-0 z-[9999] hidden bg-black/50 p-4 overflow-y-auto">
+
+    <div class="max-w-2xl mx-auto bg-white rounded-2xl shadow-xl my-8 overflow-hidden">
+
+        <!-- HEADER POPUP -->
+        <div class="bg-[#ffe6ed] px-6 py-5 flex justify-between items-center">
+
+            <h2 class="text-xl font-bold text-[#e87996]">
+                <i class="fa-solid fa-file-invoice mr-2"></i>
+                Thông tin đặt hàng
+            </h2>
+
+            <button type="button"
+                    id="closeCheckoutModal"
+                    class="text-gray-500 hover:text-red-500 text-xl">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <!-- FORM -->
+        <form id="checkoutForm" class="p-6">
+
+            <!-- THÔNG TIN KHÁCH -->
+            <div class="mb-6">
+
+                <h3 class="font-bold text-gray-800 mb-4">
+                    Thông tin khách hàng
+                </h3>
+
+                <div class="space-y-4">
+
+                    <div>
+
+                        <label class="block text-sm font-medium mb-2">
+                            Họ và tên *
+                        </label>
+
+                        <input type="text"
+                               id="checkoutName"
+                               required
+                               placeholder="Nhập họ tên của bạn"
+                               class="w-full border border-pink-200 rounded-xl px-4 py-3 outline-none focus:border-pink-400">
+
+                    </div>
+
+                    <div>
+
+                        <label class="block text-sm font-medium mb-2">
+                            Số điện thoại *
+                        </label>
+
+                        <input type="tel"
+                               id="checkoutPhone"
+                               required
+                               pattern="[0-9]{9,11}"
+                               placeholder="Nhập số điện thoại"
+                               class="w-full border border-pink-200 rounded-xl px-4 py-3 outline-none focus:border-pink-400">
+
+                    </div>
+
+                    <div>
+
+                        <label class="block text-sm font-medium mb-2">
+                            Địa chỉ nhận hàng *
+                        </label>
+
+                        <textarea id="checkoutAddress"
+                                  required
+                                  rows="3"
+                                  placeholder="Số nhà, đường, phường/xã, tỉnh/thành"
+                                  class="w-full border border-pink-200 rounded-xl px-4 py-3 outline-none focus:border-pink-400"></textarea>
+
+                    </div>
+
+                    <div>
+
+                        <label class="block text-sm font-medium mb-2">
+                            Ghi chú
+                        </label>
+
+                        <textarea id="checkoutNote"
+                                  rows="2"
+                                  placeholder="Ghi chú cho đơn hàng (nếu có)"
+                                  class="w-full border border-pink-200 rounded-xl px-4 py-3 outline-none focus:border-pink-400"></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SẢN PHẨM -->
+            <div class="border-t border-pink-100 pt-5 mb-6">
+
+                <h3 class="font-bold text-gray-800 mb-4">
+                    Sản phẩm đặt mua
+                </h3>
+
+                <div id="checkoutProducts"
+                     class="space-y-3 max-h-64 overflow-y-auto">
+                </div>
+
+            </div>
+
+            <!-- PHƯƠNG THỨC THANH TOÁN -->
+            <div class="border-t border-pink-100 pt-5 mb-6">
+
+                <h3 class="font-bold text-gray-800 mb-4">
+                    Phương thức thanh toán
+                </h3>
+
+                <div class="space-y-3">
+
+                    <label class="flex items-center gap-3 border border-pink-200 rounded-xl p-4 cursor-pointer hover:bg-pink-50">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="COD"
+                               checked>
+
+                        <div>
+
+                            <div class="font-semibold">
+                                Thanh toán khi nhận hàng
+                            </div>
+
+                            <div class="text-sm text-gray-500">
+                                COD
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                    <label class="flex items-center gap-3 border border-pink-200 rounded-xl p-4 cursor-pointer hover:bg-pink-50">
+
+                        <input type="radio"
+                               name="paymentMethod"
+                               value="BANK">
+
+                        <div>
+
+                            <div class="font-semibold">
+                                Chuyển khoản ngân hàng
+                            </div>
+
+                            <div class="text-sm text-gray-500">
+                                Chuyển khoản trước khi nhận hàng
+                            </div>
+
+                        </div>
+
+                    </label>
+
+                </div>
+
+                <!-- THÔNG TIN NGÂN HÀNG -->
+                <div id="bankPaymentInfo"
+                     class="hidden mt-4 bg-pink-50 border border-pink-200 rounded-xl p-5">
+
+                    <h4 class="font-bold text-pink-600 mb-3">
+                        Thông tin chuyển khoản
+                    </h4>
+
+                    <div class="space-y-2 text-sm">
+
+                        <p>
+                            <strong>Ngân hàng:</strong>
+                            VietinBank
+                        </p>
+
+                        <p>
+                            <strong>Chủ tài khoản:</strong>
+                            CAO KY TRUNG
+                        </p>
+
+                        <p>
+                            <strong>Số tài khoản:</strong>
+                            <span id="bankAccountNumber">
+                                108621008206
+                            </span>
+                        </p>
+
+                        <p>
+                            <strong>Nội dung:</strong>
+                            <span id="transferContent">
+                                TRUNG BEAR
+                            </span>
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            id="copyBankInfo"
+                            class="mt-3 text-pink-600 font-semibold hover:text-pink-800">
+
+                        <i class="fa-solid fa-copy mr-1"></i>
+                        Sao chép số tài khoản
+
+                    </button>
+
+                    <div class="text-center mt-5">
+
+                        <img src="./assets/QRTHANHTOAN.jpg"
+                             alt="QR thanh toán"
+                             class="w-52 mx-auto rounded-xl border border-pink-200">
+
+                        <p class="text-sm text-gray-500 mt-2">
+                            Quét mã QR để chuyển khoản
+                        </p>
+
+                    </div>
+
+                    <p class="text-xs text-gray-500 mt-3">
+                        Đơn hàng chuyển khoản sẽ được ghi nhận với trạng thái
+                        chờ xác nhận thanh toán.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <!-- TỔNG TIỀN -->
+            <div class="border-t border-pink-100 pt-5">
+
+                <div class="flex justify-between items-center">
+
+                    <span class="font-semibold text-gray-700">
+                        Tổng thanh toán
+                    </span>
+
+                    <span id="checkoutOrderTotal"
+                          class="text-2xl font-bold text-pink-500">
+                        0đ
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+            <div class="flex flex-col sm:flex-row gap-3 mt-6">
+
+                <button type="button"
+                        id="cancelCheckout"
+                        class="flex-1 border border-pink-200 text-gray-600 py-3 rounded-xl font-semibold hover:bg-gray-50">
+
+                    Quay lại
+
+                </button>
+
+                <button type="submit"
+                        class="flex-1 bg-[#f48ca7] hover:bg-[#e87596] text-white py-3 rounded-xl font-bold transition">
+
+                    <i class="fa-solid fa-check mr-2"></i>
+                    Xác nhận đặt hàng
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- ================= HẾT POPUP ================= -->
+
+    <!-- FOOTER -->
+    <div id="shared-footer"></div>
+
+    <!-- SCRIPTS -->
+    <script src="./js/store-data.js"></script>
+    <script src="./js/search.js"></script>
+    <script src="./js/giohang.js"></script>
+
+</body>
+</html>
