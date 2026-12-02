@@ -15,7 +15,7 @@
 
         /* Chừa khoảng trống cho menu cố định để không che tiêu đề */
         #san-pham {
-            scroll-margin-top: 48px;
+            scroll-margin-top: 64px;
         }
 
         body {
@@ -38,19 +38,20 @@
             <img
                 src="./assets/banner.png"
                 alt="Gấu bông"
-                class="w-full h-[500px] object-cover"
+                class="w-full h-[240px] sm:h-[320px] md:h-[420px] lg:h-[500px] object-cover object-center"
             >
 
             <div class="absolute inset-0 bg-black/10"></div>
 
             <a
                 href="#san-pham"
-                class="absolute bottom-2 left-2
+                class="absolute bottom-3 left-3 md:bottom-4 md:left-4
                        inline-flex items-center
-                       px-8 py-3
-                       bg-[#f58fa5] text-white font-semibold
-                       rounded-full hover:bg-[#ed7892]
-                       transition shadow-lg"
+                       px-5 py-2 text-sm md:px-8 md:py-3 md:text-base
+                       bg-transparent border-2 border-white
+                       text-white font-semibold
+                       rounded-full hover:bg-white/25
+                       backdrop-blur-[2px] transition"
             >
                 XEM SẢN PHẨM
             </a>
